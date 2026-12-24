@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bewerbungsportal | Feldjägertruppe Ernstmann Kaserne</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        bw: {
+                            white: '#FFFFFF',
+                            surface: '#F2F4F7',
+                            border: '#D8DDE3',
+                            ink: '#1D2228',
+                            muted: '#4B5563',
+                            blue: '#004B7C',
+                            blueDark: '#00365A',
+                            olive: '#3D4A35',
+                            crimson: '#8B1E24',
+                            gold: '#C59B27',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Klare, scharfe Kanten im offiziellen Bundeswehr-Stil */
+        * {
+            border-radius: 0px;
+        }
+    </style>
+</head>
+<body class="bg-bw-surface text-bw-ink font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- 1. Schlanke Service-Leiste -->
+    <div class="bg-bw-ink text-white text-xs">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-9 flex items-center justify-between gap-4">
+            <div class="truncate text-slate-300">
+                Personalgewinnung · <span class="text-white font-semibold">Ernstmann Kaserne</span>
+            </div>
+            <a href="https://www.roblox.com/de/communities/11759507/BW-EMK-Feldj-ger#!/about" target="_blank" rel="noopener noreferrer" class="hover:text-bw-gold transition inline-flex items-center gap-1.5 font-medium flex-shrink-0">
+                <span>Roblox-Gruppe</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- 2. Minimalistischer Header (ohne Kreuz, nur schlichter Gold-Balken) -->
+    <header class="bg-bw-white border-b border-bw-border">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <span class="w-1.5 h-9 bg-bw-gold flex-shrink-0" aria-hidden="true"></span>
+                <div class="leading-tight">
+                    <div class="font-extrabold text-sm sm:text-base tracking-tight text-bw-ink uppercase">Feldjägertruppe</div>
+                    <div class="text-[11px] font-medium text-bw-muted tracking-wide">Bewerbungsportal · Ernstmann Kaserne</div>
+                </div>
+            </div>
+            <span class="inline-flex items-center gap-2 text-xs font-semibold text-bw-olive bg-[#F2F7F2] border border-bw-olive/30 px-3 py-1.5">
+                <span class="w-2 h-2 bg-bw-olive"></span>
+                Bewerbung geöffnet
+            </span>
+        </div>
+    </header>
+
+    <!-- 3. Hauptbereich: Reines Bewerbungsportal -->
+    <main class="flex-1 py-10 sm:py-14 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto">
+
+            <!-- Kurzer Titelbereich -->
+            <div class="mb-8 border-b border-bw-border pb-6">
+                <div class="text-xs font-bold uppercase tracking-[0.15em] text-bw-crimson mb-2">
+                    Militärpolizei der Bundeswehr · Roblox RP
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-extrabold text-bw-ink tracking-tight mb-3">
+                    Online-Bewerbung einreichen
+                </h1>
+                <p class="text-sm sm:text-base text-bw-muted max-w-2xl leading-relaxed">
+                    Über dieses Portal kannst du dich direkt für den Dienst bei der Feldjägertruppe der Ernstmann Kaserne bewerben. Dein Antrag wird automatisch an unsere Personalstelle im Discord übermittelt.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                <!-- Linke Spalte: Das Bewerbungsformular -->
+                <div class="lg:col-span-8 bg-bw-white border border-bw-border p-6 sm:p-8">
+                    <div class="flex items-center justify-between border-b border-bw-border pb-4 mb-6">
+                        <h2 class="text-base font-bold uppercase tracking-wide text-bw-ink">
+                            Bewerbungsantrag
+                        </h2>
+                        <span class="text-[11px] font-medium text-bw-muted">* Pflichtfelder</span>
+                    </div>
+
+                    <!-- Erfolgs- / Bestätigungsbox -->
+                    <div id="apply-confirmation" class="hidden mb-6 border border-bw-olive bg-[#F2F7F2] p-5">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-bw-olive flex-shrink-0 mt-0.5"></i>
+                            <div>
+                                <div class="text-sm font-bold text-bw-ink">Bewerbung erfolgreich übermittelt</div>
+                                <p class="text-xs text-bw-muted mt-1 leading-relaxed">
+                                    Vielen Dank! Dein Antrag wurde an die Feldjägertruppe gesendet. Bitte notiere dein Aktenzeichen für das Bewerbungsgespräch im Discord:
+                                </p>
+                                <div id="aktenzeichen-output" class="inline-block mt-2.5 px-3 py-1.5 bg-bw-white border border-bw-olive font-bold text-sm text-bw-ink tracking-wider">
+                                    FJ-2026-000
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hinweis-Box falls Webhook-URL Platzhalter ist -->
+                    <div id="apply-placeholder-notice" class="hidden mb-6 border border-bw-gold bg-[#FDF9EC] p-5">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="alert-triangle" class="w-5 h-5 text-[#9A7819] flex-shrink-0 mt-0.5"></i>
+                            <div>
+                                <div class="text-sm font-bold text-bw-ink">Vorschau-Modus: Discord-Webhook fehlt</div>
+                                <p class="text-xs text-bw-muted mt-1">
+                                    Bitte trage im <code>&lt;script&gt;</code>-Bereich deine echte Discord-Webhook-URL ein, damit Bewerbungen übermittelt werden.
+                                </p>
+                                <div id="placeholder-aktenzeichen-output" class="inline-block mt-2 px-3 py-1 bg-bw-white border border-bw-gold font-bold text-sm text-bw-ink tracking-wide">
+                                    FJ-2026-000
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fehler-Box -->
+                    <div id="apply-error" class="hidden mb-6 border border-bw-crimson bg-[#FDF3F3] p-5">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="x-circle" class="w-5 h-5 text-bw-crimson flex-shrink-0 mt-0.5"></i>
+                            <div>
+                                <div class="text-sm font-bold text-bw-ink">Übermittlung fehlgeschlagen</div>
+                                <p id="apply-error-text" class="text-xs text-bw-muted mt-1">
+                                    Die Bewerbung konnte nicht an Discord gesendet werden. Bitte prüfe die Verbindung und versuche es erneut.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formular -->
+                    <form id="career-form" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="roblox-user" class="block text-xs font-bold uppercase tracking-wide text-bw-ink mb-1.5">
+                                    Roblox-Benutzername *
+                                </label>
+                                <input type="text" id="roblox-user" required placeholder="z. B. Feldjaeger_EK"
+                                    class="w-full px-3.5 py-2.5 border border-bw-border bg-bw-white text-sm text-bw-ink focus:outline-none focus:border-bw-blue transition">
+                            </div>
+                            <div>
+                                <label for="discord-user" class="block text-xs font-bold uppercase tracking-wide text-bw-ink mb-1.5">
+                                    Discord-Name *
+                                </label>
+                                <input type="text" id="discord-user" required placeholder="z. B. deinname"
+                                    class="w-full px-3.5 py-2.5 border border-bw-border bg-bw-white text-sm text-bw-ink focus:outline-none focus:border-bw-blue transition">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="applicant-age" class="block text-xs font-bold uppercase tracking-wide text-bw-ink mb-1.5">
+                                    Alter *
+                                </label>
+                                <input type="number" id="applicant-age" min="10" max="99" required placeholder="z. B. 16"
+                                    class="w-full px-3.5 py-2.5 border border-bw-border bg-bw-white text-sm text-bw-ink focus:outline-none focus:border-bw-blue transition">
+                            </div>
+                            <div>
+                                <label for="department" class="block text-xs font-bold uppercase tracking-wide text-bw-ink mb-1.5">
+                                    Wunschabteilung *
+                                </label>
+                                <select id="department" required
+                                    class="w-full px-3.5 py-2.5 border border-bw-border bg-bw-white text-sm text-bw-ink focus:outline-none focus:border-bw-blue transition">
+                                    <option value="MOD">Militärischer Ordnungsdienst (MOD)</option>
+                                    <option value="MVD">Militärischer Verkehrsdienst (MVD)</option>
+                                    <option value="Schutz">Sicherheitsaufgaben &amp; Personenschutz</option>
+                                    <option value="Ermittlung">Ermittlungen &amp; Wachdienst</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="motivation" class="block text-xs font-bold uppercase tracking-wide text-bw-ink mb-1.5">
+                                Motivation &amp; RP-Erfahrung *
+                            </label>
+                            <textarea id="motivation" rows="5" required placeholder="Beschreibe kurz deine bisherige Roleplay-Erfahrung und warum du der Feldjägertruppe beitreten möchtest."
+                                class="w-full px-3.5 py-2.5 border border-bw-border bg-bw-white text-sm text-bw-ink focus:outline-none focus:border-bw-blue transition resize-y"></textarea>
+                        </div>
+
+                        <div class="flex items-start gap-2.5 pt-1">
+                            <input type="checkbox" id="confirm-rules" required class="mt-0.5 w-4 h-4 accent-bw-blue cursor-pointer">
+                            <label for="confirm-rules" class="text-xs text-bw-muted leading-relaxed cursor-pointer">
+                                Ich bestätige, dass alle Angaben der Wahrheit entsprechen und ich bereit bin, die Dienst- und Serverregeln einzuhalten. *
+                            </label>
+                        </div>
+
+                        <div class="pt-2">
+                            <button type="submit" id="submit-btn"
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-bw-blue hover:bg-bw-blueDark disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-bold tracking-wide uppercase transition cursor-pointer">
+                                <span id="submit-btn-text">Bewerbung absenden</span>
+                                <i id="submit-btn-icon" data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Rechte Spalte: Kompakte Infos & Ablauf -->
+                <aside class="lg:col-span-4 space-y-6">
+                    <!-- Bild-Karte -->
+                    <div class="bg-bw-white border border-bw-border overflow-hidden">
+                        <div class="aspect-[16/9] bg-bw-ink overflow-hidden">
+                            <img src="image_372044.jpg" alt="Feldjägertruppe Ernstmann Kaserne"
+                                class="w-full h-full object-cover"
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x450/1D2228/FFFFFF?text=Feldjaegertruppe';">
+                        </div>
+                        <div class="p-4 border-t-4 border-bw-crimson">
+                            <div class="text-xs font-bold uppercase tracking-wider text-bw-ink">Suum Cuique</div>
+                            <p class="text-xs text-bw-muted mt-1">Ordnung, Sicherheit und Kameradschaft in der Ernstmann Kaserne.</p>
+                        </div>
+                    </div>
+
+                    <!-- Zweite Bild-Karte: Heimatschutz -->
+                    <div class="bg-bw-white border border-bw-border overflow-hidden">
+                        <div class="aspect-[16/9] bg-bw-ink overflow-hidden">
+                            <img src="Heimatschutz.jpg" alt="Heimatschutz – Der Dienst in deiner Heimat"
+                                class="w-full h-full object-cover"
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x450/1D2228/FFFFFF?text=Heimatschutz';">
+                        </div>
+                        <div class="p-4 border-t-4 border-bw-gold">
+                            <div class="text-xs font-bold uppercase tracking-wider text-bw-ink">Heimatschutz</div>
+                            <p class="text-xs text-bw-muted mt-1">Schütz, was dir wichtig ist – der Dienst in deiner Heimat.</p>
+                        </div>
+                    </div>
+
+                    <!-- Ablauf in 3 Schritten -->
+                    <div class="bg-bw-white border border-bw-border p-5">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-bw-ink border-b border-bw-border pb-3 mb-4">
+                            Ablauf nach dem Absenden
+                        </h3>
+                        <ol class="space-y-4 text-xs">
+                            <li class="flex gap-3">
+                                <span class="w-6 h-6 bg-bw-ink text-white font-bold flex items-center justify-center flex-shrink-0">1</span>
+                                <div>
+                                    <div class="font-bold text-bw-ink">Aktenzeichen erhalten</div>
+                                    <p class="text-bw-muted mt-0.5">Notiere dir dein persönliches Aktenzeichen (<code class="text-bw-ink">FJ-2026-XXX</code>).</p>
+                                </div>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="w-6 h-6 bg-bw-ink text-white font-bold flex items-center justify-center flex-shrink-0">2</span>
+                                <div>
+                                    <div class="font-bold text-bw-ink">Prüfung durch Personal</div>
+                                    <p class="text-bw-muted mt-0.5">Unsere Ausbilder erhalten deinen Antrag direkt im Discord.</p>
+                                </div>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="w-6 h-6 bg-bw-ink text-white font-bold flex items-center justify-center flex-shrink-0">3</span>
+                                <div>
+                                    <div class="font-bold text-bw-ink">Gespräch &amp; Einweisung</div>
+                                    <p class="text-bw-muted mt-0.5">Kurzes Kennenlernen im Discord und Start in die Ausbildung.</p>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- Roblox Gruppen-Link -->
+                    <div class="bg-bw-white border border-bw-border p-5">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-bw-ink mb-2">
+                            Voraussetzung
+                        </h3>
+                        <p class="text-xs text-bw-muted leading-relaxed mb-4">
+                            Bitte tritt zusätzlich unserer offiziellen Roblox-Gruppe bei, damit wir dich im Spiel einrangieren können.
+                        </p>
+                        <a href="https://www.roblox.com/de/communities/11759507/BW-EMK-Feldj-ger#!/about" target="_blank" rel="noopener noreferrer"
+                            class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-bw-ink hover:bg-bw-blue text-white text-xs font-bold uppercase tracking-wide transition">
+                            <span>Zur Roblox-Gruppe</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- 4. Kompakter Footer -->
+    <footer class="bg-bw-ink text-slate-400 border-t border-white/10 mt-auto">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px]">
+            <p>© 2026 Feldjägertruppe | Ernstmann Kaserne (Roblox RP)</p>
+            <p class="text-center sm:text-right">Fiktives Roleplay-Portal – keine offizielle Website der Bundeswehr.</p>
+        </div>
+    </footer>
+
+    <!-- Logik für Aktenzeichen & Discord-Webhook -->
+    <script>
+        // Discord-Webhook-URL
+        const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1585738051995439230/LEgHBvkiBk6ey3ECzPVX7vTHS8f_vBmwIE73IG0WwsU1VOOFimalGu4UcNHUxt94wmsd";
+
+        // Lucide Icons aktivieren
+        lucide.createIcons();
+
+        const careerForm = document.getElementById('career-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const submitBtnText = document.getElementById('submit-btn-text');
+        const confirmationBox = document.getElementById('apply-confirmation');
+        const aktenzeichenOutput = document.getElementById('aktenzeichen-output');
+        const placeholderNoticeBox = document.getElementById('apply-placeholder-notice');
+        const placeholderAktenzeichenOutput = document.getElementById('placeholder-aktenzeichen-output');
+        const errorBox = document.getElementById('apply-error');
+        const errorText = document.getElementById('apply-error-text');
+
+        careerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Meldungen zurücksetzen
+            confirmationBox.classList.add('hidden');
+            placeholderNoticeBox.classList.add('hidden');
+            errorBox.classList.add('hidden');
+
+            // Aktenzeichen generieren
+            const randomNumber = Math.floor(100 + Math.random() * 900);
+            const aktenzeichen = `FJ-2026-${randomNumber}`;
+
+            // Eingaben auslesen
+            const robloxUser = document.getElementById('roblox-user').value.trim();
+            const discordUser = document.getElementById('discord-user').value.trim();
+            const applicantAge = document.getElementById('applicant-age').value.trim();
+            const departmentSelect = document.getElementById('department');
+            const departmentText = departmentSelect.options[departmentSelect.selectedIndex].text;
+            const motivation = document.getElementById('motivation').value.trim();
+
+            // Platzhalter-Prüfung
+            if (!DISCORD_WEBHOOK_URL || DISCORD_WEBHOOK_URL === "HIER_DEINE_DISCORD_WEBHOOK_URL_EINFUEGEN") {
+                placeholderAktenzeichenOutput.textContent = aktenzeichen;
+                placeholderNoticeBox.classList.remove('hidden');
+                placeholderNoticeBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                return;
+            }
+
+            // Ladezustand
+            submitBtn.disabled = true;
+            submitBtnText.textContent = 'Wird übermittelt…';
+
+            // Discord-Embed Payload
+            const payload = {
+                username: "Feldjägertruppe | Personalwesen",
+                embeds: [
+                    {
+                        title: `Neue Bewerbung – ${aktenzeichen}`,
+                        color: 12950567, // #C59B27
+                        fields: [
+                            { name: "Aktenzeichen", value: `\`${aktenzeichen}\``, inline: true },
+                            { name: "Roblox-Benutzername", value: robloxUser, inline: true },
+                            { name: "Discord-Name", value: discordUser, inline: true },
+                            { name: "Alter", value: applicantAge, inline: true },
+                            { name: "Wunschabteilung", value: departmentText, inline: true },
+                            { name: "Motivation & Erfahrung", value: motivation, inline: false }
+                        ],
+                        footer: {
+                            text: "Ernstmann Kaserne • Bewerbungsportal"
+                        },
+                        timestamp: new Date().toISOString()
+                    }
+                ]
+            };
+
+            try {
+                const response = await fetch(DISCORD_WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    aktenzeichenOutput.textContent = aktenzeichen;
+                    confirmationBox.classList.remove('hidden');
+                    careerForm.reset();
+                    confirmationBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                } else {
+                    errorText.textContent = `Discord hat die Anfrage abgelehnt (Status ${response.status}). Bitte prüfe die Webhook-URL.`;
+                    errorBox.classList.remove('hidden');
+                    errorBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            } catch (err) {
+                errorText.textContent = 'Verbindungsfehler beim Senden an Discord. Bitte prüfe deine Internetverbindung.';
+                errorBox.classList.remove('hidden');
+                errorBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } finally {
+                submitBtn.disabled = false;
+                submitBtnText.textContent = 'Bewerbung absenden';
+            }
+        });
+    </script>
+</body>
+</html>
